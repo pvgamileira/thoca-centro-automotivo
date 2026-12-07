@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>THOCA Centro Automotivo — Barra Funda, SP | Mecânica, Revisão, Insulfilm e Multimídia</title>
   <meta name="description" content="Oficina mecânica e estética automotiva na Barra Funda, São Paulo. +20 anos de tradição. Revisão de viagem, troca de óleo, freios, suspensão, ar-condicionado, injeção, insulfilm e multimídia. Orçamento rápido no WhatsApp.">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" type="image/png" href="img/logo-thoca.png">
   <meta property="og:title" content="THOCA Centro Automotivo — Barra Funda, SP">
   <meta property="og:description" content="Revisão de Dezembro, Mecânica Completa, Insulfilm e Multimídia. Nota 4,5 no Google. Peça seu orçamento no WhatsApp.">
+  <meta property="og:image" content="https://pvgamileira.github.io/thoca-centro-automotivo/img/oficina-mecanica-elevador.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
 
@@ -25,6 +27,7 @@
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": "THOCA Serviços Automotivos",
+    "image": "https://pvgamileira.github.io/thoca-centro-automotivo/img/fachada-thoca.jpg",
     "description": "Centro automotivo completo na Barra Funda com mais de 20 anos de experiência em mecânica geral, revisão preventiva, freios, suspensão, injeção eletrônica, ar-condicionado, insulfilm, multimídia, funilaria e pintura.",
     "telephone": "+55-11-96379-9060",
     "address": {
@@ -54,6 +57,9 @@
       "ratingValue": "4.5",
       "reviewCount": "46"
     },
+    "sameAs": [
+      "https://www.instagram.com/oficina_thoca/"
+    ],
     "priceRange": "$$"
   }
   </script>
@@ -63,15 +69,13 @@
       --bg: #0b1120;
       --surface: #111827;
       --surface-2: #1e293b;
-      --border: rgba(148, 163, 184, 0.18);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #f59e0b;
-      --accent-dark: #d97706;
       --whatsapp: #22c55e;
-      --whatsapp-dark: #16a34a;
       --radius: 14px;
-      --max: 1080px;
+      --max: 1100px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -86,6 +90,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
     .container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
 
     /* Header */
@@ -93,7 +98,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -102,23 +107,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0.85rem 0;
+      padding: 0.72rem 0;
     }
     .brand {
       display: flex;
-      flex-direction: column;
-      line-height: 1.1;
+      align-items: center;
+      gap: 0.7rem;
+      line-height: 1.15;
     }
-    .brand strong {
-      font-size: 1.15rem;
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-text strong {
+      font-size: 1.08rem;
       letter-spacing: 0.04em;
       color: #fff;
     }
-    .brand strong span { color: var(--accent); }
-    .brand small {
+    .brand-text strong span { color: var(--accent); }
+    .brand-text small {
       font-size: 0.72rem;
       color: var(--muted);
-      letter-spacing: 0.03em;
     }
     .top-actions { display: flex; gap: 0.6rem; align-items: center; }
 
@@ -137,34 +151,26 @@
       transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-wa {
-      background: var(--whatsapp);
-      color: #052e16;
-    }
+    .btn-wa { background: var(--whatsapp); color: #052e16; }
     .btn-wa:hover { background: #4ade80; }
-    .btn-call {
-      background: var(--surface-2);
-      color: #fff;
-      border-color: var(--border);
-    }
+    .btn-call { background: var(--surface-2); color: #fff; border-color: var(--border); }
     .btn-call:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-accent {
-      background: var(--accent);
-      color: #111827;
-    }
+    .btn-accent { background: var(--accent); color: #111827; }
     .btn-accent:hover { background: #fbbf24; }
-    .btn-sm { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+    .btn-sm { padding: 0.56rem 0.95rem; font-size: 0.86rem; }
 
     /* Hero */
     .hero {
-      padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2.4rem, 5.5vw, 4.2rem) 0 2.8rem;
       background:
-        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.14), transparent 45%),
-        radial-gradient(circle at 10% 80%, rgba(34, 197, 94, 0.10), transparent 45%);
+        linear-gradient(180deg, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.95) 100%),
+        url("img/oficina-mecanica-elevador.jpg") center / cover no-repeat;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
+      grid-template-columns: 1.2fr 0.92fr;
       gap: 2rem;
       align-items: center;
     }
@@ -172,10 +178,10 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
+      padding: 0.35rem 0.78rem;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.42);
       color: #fde68a;
       font-size: 0.82rem;
       font-weight: 600;
@@ -183,81 +189,63 @@
     }
     h1 {
       margin: 0 0 1rem;
-      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-size: clamp(1.85rem, 4vw, 2.95rem);
       line-height: 1.12;
       letter-spacing: -0.02em;
     }
     h1 span { color: var(--accent); }
     .hero-sub {
-      margin: 0 0 1.5rem;
+      margin: 0 0 1.45rem;
       color: var(--muted);
-      font-size: clamp(1rem, 1.8vw, 1.12rem);
-      max-width: 58ch;
+      font-size: clamp(0.98rem, 1.7vw, 1.1rem);
+      max-width: 56ch;
     }
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
     .trust-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.1rem;
+      gap: 1rem;
       font-size: 0.88rem;
       color: var(--muted);
     }
-    .trust-row span { display: inline-flex; align-items: center; gap: 0.35rem; }
 
     /* Quick Quote Card */
     .quote-card {
-      background: var(--surface);
+      background: rgba(17, 24, 39, 0.94);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .quote-card h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.2rem;
-    }
-    .quote-card p {
-      margin: 0 0 1rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .quick-list {
-      display: grid;
-      gap: 0.6rem;
-    }
+    .quote-card h2 { margin: 0 0 0.3rem; font-size: 1.18rem; }
+    .quote-card p { margin: 0 0 0.95rem; color: var(--muted); font-size: 0.89rem; }
+    .quick-list { display: grid; gap: 0.58rem; }
     .quick-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       width: 100%;
-      padding: 0.82rem 1rem;
+      padding: 0.8rem 0.95rem;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       color: #fff;
       font-weight: 600;
       font-size: 0.92rem;
-      text-align: left;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .quick-btn:hover {
-      border-color: var(--whatsapp);
-      transform: translateX(3px);
-    }
-    .quick-btn span:last-child { color: var(--whatsapp); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+    .quick-btn:hover { border-color: var(--whatsapp); transform: translateX(3px); }
+    .quick-btn span:last-child { color: var(--whatsapp); font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
 
     /* Sections */
     section { padding: 3rem 0; }
-    .section-head {
-      margin-bottom: 1.8rem;
-      max-width: 65ch;
-    }
+    .section-head { margin-bottom: 1.75rem; max-width: 65ch; }
     .section-head h2 {
       margin: 0 0 0.45rem;
       font-size: clamp(1.45rem, 2.8vw, 2rem);
@@ -265,20 +253,40 @@
     }
     .section-head p { margin: 0; color: var(--muted); }
 
+    /* Service Cards with Real Photos */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 1.15rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.35rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-media {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .card-body {
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
+      flex: 1;
     }
     .card-tag {
       display: inline-block;
@@ -287,21 +295,61 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
-    .card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.12rem; }
     .card ul {
       margin: 0;
       padding-left: 1.1rem;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
-    .card li { margin-bottom: 0.3rem; }
+    .card li { margin-bottom: 0.28rem; }
 
-    /* Highlight Banner */
+    /* Real Workshop Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .photo-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 0;
+    }
+    .photo-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .photo-tile figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .photo-tile figcaption strong { color: #fff; display: block; margin-bottom: 0.15rem; }
+
+    .ig-strip {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .ig-strip p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .ig-strip strong { color: #fff; }
+
+    /* Banner */
     .banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(34, 197, 94, 0.12));
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(34, 197, 94, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius);
       padding: 1.75rem;
       display: flex;
@@ -310,23 +358,23 @@
       justify-content: space-between;
       gap: 1.25rem;
     }
-    .banner h2 { margin: 0 0 0.35rem; font-size: 1.4rem; }
+    .banner h2 { margin: 0 0 0.35rem; font-size: 1.38rem; }
     .banner p { margin: 0; color: var(--muted); max-width: 60ch; }
 
     /* Location & Hours */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.15rem;
     }
     .info-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.4rem;
+      padding: 1.35rem;
     }
-    .info-box h3 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
-    .info-box p { margin: 0 0 0.55rem; color: var(--muted); font-size: 0.95rem; }
+    .info-box h3 { margin: 0 0 0.7rem; font-size: 1.08rem; color: var(--accent); }
+    .info-box p { margin: 0 0 0.55rem; color: var(--muted); font-size: 0.94rem; }
     .info-box strong { color: #fff; }
 
     /* FAQ */
@@ -366,7 +414,7 @@
       right: 0;
       bottom: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.96);
+      background: rgba(11, 17, 32, 0.97);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 0.65rem 1rem;
@@ -386,8 +434,11 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#topo" aria-label="THOCA Centro Automotivo">
-        <strong><span>THOCA</span> CENTRO AUTOMOTIVO</strong>
-        <small>Barra Funda, São Paulo • Desde 2008</small>
+        <img src="img/logo-thoca.png" alt="Logo THOCA Oficina" width="42" height="42">
+        <div class="brand-text">
+          <strong><span>THOCA</span> CENTRO AUTOMOTIVO</strong>
+          <small>Barra Funda, São Paulo • Desde 2008</small>
+        </div>
       </a>
       <div class="top-actions">
         <a class="btn btn-call btn-sm" href="tel:+5511963799060" data-track="call">(11) 96379-9060</a>
@@ -403,7 +454,7 @@
           <div class="badge">★ 4,5 no Google (46 avaliações) • Barra Funda, SP</div>
           <h1>Mecânica, Revisão, <span>Insulfilm</span> e <span>Multimídia</span> com garantia e transparência</h1>
           <p class="hero-sub">
-            Mais de 20 anos cuidando do seu carro na Zona Oeste de São Paulo. Revisão de viagem para dezembro, serviços rápidos, freios, suspensão, ar-condicionado, injeção eletrônica, insulfilm profissional e central multimídia.
+            Especialistas em estética e mecânica há mais de 20 anos na Barra Funda. Revisão de viagem para dezembro, serviços rápidos, freios, suspensão, ar-condicionado, injeção eletrônica, insulfilm profissional e central multimídia.
           </p>
           <div class="hero-ctas">
             <a class="btn btn-wa" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
@@ -416,7 +467,7 @@
           <div class="trust-row">
             <span>✓ Diagnóstico claro antes de executar</span>
             <span>✓ Garantia nos serviços</span>
-            <span>✓ Cartão, Pix e parcelamento</span>
+            <span>✓ Pix, cartão e parcelamento</span>
           </div>
         </div>
 
@@ -449,65 +500,122 @@
       <div class="container">
         <div class="section-head">
           <h2>Serviços Completos em Um Só Lugar</h2>
-          <p>Atendimento multimarcas para carros nacionais e importados com equipe experiente na Barra Funda.</p>
+          <p>Fotos reais dos serviços realizados na THOCA para carros nacionais e importados na Barra Funda.</p>
         </div>
 
         <div class="cards">
           <article class="card">
-            <div>
-              <span class="card-tag">Estética & Proteção</span>
-              <h3>Insulfilm Automotivo</h3>
-              <ul>
-                <li>Películas profissionais com proteção UV e térmica</li>
-                <li>Acabamento limpo sem bolhas e com garantia</li>
-                <li>Remoção de película antiga e reaplicação</li>
-                <li>Envelopamento PPF e proteção de pintura</li>
-              </ul>
+            <div class="card-media">
+              <img src="img/insulfilm-suv.jpg" alt="Aplicação profissional de insulfilm em SUV na THOCA" width="1000" height="750" loading="lazy">
             </div>
-            <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20or%C3%A7amento%20de%20Insulfilm%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Orçar Insulfilm</a>
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Estética & Proteção</span>
+                <h3>Insulfilm Automotivo</h3>
+                <ul>
+                  <li>Películas profissionais com proteção UV e térmica</li>
+                  <li>Acabamento limpo sem bolhas e com garantia</li>
+                  <li>Remoção de película antiga e reaplicação</li>
+                  <li>Envelopamento PPF e proteção de pintura</li>
+                </ul>
+              </div>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20or%C3%A7amento%20de%20Insulfilm%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Orçar Insulfilm</a>
+            </div>
           </article>
 
           <article class="card">
-            <div>
-              <span class="card-tag">Som & Acessórios</span>
-              <h3>Multimídia & Elétrica</h3>
-              <ul>
-                <li>Instalação de Central Multimídia (CarPlay e Android Auto)</li>
-                <li>Alarme Pósitron, trava elétrica e vidro elétrico</li>
-                <li>Módulo conforto, câmera de ré e sensor de estacionamento</li>
-                <li>Faróis de milha, revisão de lâmpadas e engates</li>
-              </ul>
+            <div class="card-media">
+              <img src="img/acessorios-picape.jpg" alt="Instalação de central multimídia, som e acessórios na THOCA" width="1000" height="750" loading="lazy">
             </div>
-            <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20or%C3%A7amento%20de%20Multim%C3%ADdia%20e%20Acess%C3%B3rios%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Orçar Multimídia</a>
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Som & Acessórios</span>
+                <h3>Multimídia & Elétrica</h3>
+                <ul>
+                  <li>Instalação de Central Multimídia (CarPlay e Android Auto)</li>
+                  <li>Alarme Pósitron, trava elétrica e vidro elétrico</li>
+                  <li>Módulo conforto, câmera de ré e sensor de estacionamento</li>
+                  <li>Faróis de milha, revisão de lâmpadas e engates</li>
+                </ul>
+              </div>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20or%C3%A7amento%20de%20Multim%C3%ADdia%20e%20Acess%C3%B3rios%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Orçar Multimídia</a>
+            </div>
           </article>
 
           <article class="card">
-            <div>
-              <span class="card-tag">Fim de Ano</span>
-              <h3>Revisão de Dezembro & Serviços Rápidos</h3>
-              <ul>
-                <li>Check-up completo antes de pegar estrada</li>
-                <li>Troca de óleo do motor, câmbio e todos os filtros</li>
-                <li>Alinhamento, balanceamento, cambagem e rodízio</li>
-                <li>Limpeza do sistema de arrefecimento e fluidos</li>
-              </ul>
+            <div class="card-media">
+              <img src="img/oficina-mecanica-elevador.jpg" alt="Revisão preventiva e troca de óleo no elevador da THOCA" width="1000" height="750" loading="lazy">
             </div>
-            <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20agendar%20Revis%C3%A3o%20de%20Dezembro%20%2F%20Troca%20de%20%C3%93leo%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Agendar Revisão</a>
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Fim de Ano</span>
+                <h3>Revisão de Dezembro & Serviços Rápidos</h3>
+                <ul>
+                  <li>Check-up completo antes de pegar estrada</li>
+                  <li>Troca de óleo do motor, câmbio e todos os filtros</li>
+                  <li>Alinhamento, balanceamento, cambagem e rodízio</li>
+                  <li>Limpeza do sistema de arrefecimento e fluidos</li>
+                </ul>
+              </div>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Quero%20agendar%20Revis%C3%A3o%20de%20Dezembro%20%2F%20Troca%20de%20%C3%93leo%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Agendar Revisão</a>
+            </div>
           </article>
 
           <article class="card">
-            <div>
-              <span class="card-tag">Mecânica Especializada</span>
-              <h3>Freios, Suspensão, Ar e Injeção</h3>
-              <ul>
-                <li>Manutenção completa de freios (pastilhas, discos, retífica)</li>
-                <li>Amortecedores, batentes, buchas e suspensão completa</li>
-                <li>Injeção eletrônica, limpeza de bicos, TBI e sensores</li>
-                <li>Ar-condicionado automotivo, escapamento e motor</li>
-              </ul>
+            <div class="card-media">
+              <img src="img/manutencao-eletrica.jpg" alt="Manutenção mecânica de freios, suspensão, ar-condicionado e injeção na THOCA" width="750" height="1000" loading="lazy">
             </div>
-            <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Preciso%20de%20or%C3%A7amento%20de%20Mec%C3%A2nica%20(Freios%2FSuspens%C3%A3o%2FAr%2FInje%C3%A7%C3%A3o)%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Falar com Mecânico</a>
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Mecânica Especializada</span>
+                <h3>Freios, Suspensão, Ar e Injeção</h3>
+                <ul>
+                  <li>Manutenção completa de freios (pastilhas, discos, retífica)</li>
+                  <li>Amortecedores, batentes, buchas e suspensão completa</li>
+                  <li>Injeção eletrônica, limpeza de bicos, TBI e sensores</li>
+                  <li>Ar-condicionado automotivo, escapamento e motor</li>
+                </ul>
+              </div>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Preciso%20de%20or%C3%A7amento%20de%20Mec%C3%A2nica%20(Freios%2FSuspens%C3%A3o%2FAr%2FInje%C3%A7%C3%A3o)%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">Falar com Mecânico</a>
+            </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <h2>Conheça Nossa Estrutura na Barra Funda</h2>
+          <p>Atendimento real, estrutura equipada e mais de 20 anos de confiança no dia a dia.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="photo-tile">
+            <img src="img/fachada-thoca.jpg" alt="Fachada da THOCA Centro Automotivo na Rua Brigadeiro Galvão, 397" width="750" height="1000" loading="lazy">
+            <figcaption>
+              <strong>Nossa Fachada — Barra Funda</strong>
+              Rua Brigadeiro Galvão, 397 • Fácil acesso pela Av. Pacaembu e Marginal Tietê.
+            </figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="img/outlander-instagram.jpg" alt="SUV em atendimento na oficina THOCA — Instagram @oficina_thoca" width="1000" height="750" loading="lazy">
+            <figcaption>
+              <strong>Estética & Mecânica Multimarcas</strong>
+              Veículos nacionais e importados com padrão de qualidade registrado no @oficina_thoca.
+            </figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="img/funilaria-pintura.jpg" alt="Serviço de funilaria, pintura e acabamento automotivo na THOCA" width="1000" height="750" loading="lazy">
+            <figcaption>
+              <strong>Funilaria, Pintura e Acabamento</strong>
+              Reparo completo, martelinho de ouro e estética automotiva no mesmo endereço.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ig-strip">
+          <p>Veja mais serviços reais, antes e depois e dia a dia da oficina no Instagram <strong>@oficina_thoca</strong> (+1,8 mil seguidores).</p>
+          <a class="btn btn-call btn-sm" href="https://www.instagram.com/oficina_thoca/" target="_blank" rel="noopener">Ver @oficina_thoca</a>
         </div>
       </div>
     </section>
@@ -530,7 +638,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Localização e Atendimento</h2>
-          <p>Fácil acesso na Barra Funda, próximo à Av. Pacaembu, Marginal Tietê e Zona Oeste de São Paulo.</p>
+          <p>Fácil acesso na Barra Funda, próximo à Av. Pacaembu, Perdizes, Pompeia, Santa Cecília e Zona Oeste.</p>
         </div>
         <div class="info-grid">
           <div class="info-box">
@@ -583,7 +691,7 @@
 
   <footer>
     <div class="container">
-      <strong>THOCA Centro Automotivo</strong> • Rua Brigadeiro Galvão, 397 — Barra Funda, São Paulo - SP • (11) 96379-9060
+      <strong>THOCA Centro Automotivo</strong> • Rua Brigadeiro Galvão, 397 — Barra Funda, São Paulo - SP • (11) 96379-9060 • <a href="https://www.instagram.com/oficina_thoca/" target="_blank" rel="noopener">@oficina_thoca</a>
     </div>
   </footer>
 
