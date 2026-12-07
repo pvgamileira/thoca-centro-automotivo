@@ -280,6 +280,67 @@
       transition: transform 0.35s ease;
     }
     .card:hover .card-media img { transform: scale(1.04); }
+    /* Swipeable Carousel */
+    .carousel {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .carousel-pill {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.65rem;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 17, 32, 0.78);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .carousel-nav.prev { left: 0.45rem; }
+    .carousel-nav.next { right: 0.45rem; }
     .card-body {
       padding: 1.25rem;
       display: flex;
@@ -524,8 +585,19 @@
           </article>
 
           <article class="card">
-            <div class="card-media">
-              <img src="img/acessorios-picape.jpg" alt="Instalação de central multimídia, som e acessórios na THOCA" width="1000" height="750" loading="lazy">
+            <div class="carousel" aria-label="Fotos de Multimídia e Elétrica">
+              <div class="carousel-track">
+                <div class="carousel-slide">
+                  <img src="img/multimidia-pulse.jpg" alt="Central multimídia com câmera de ré instalada na THOCA" width="562" height="1000" loading="lazy">
+                  <span class="carousel-pill">1/2 • Multimídia (arraste →)</span>
+                </div>
+                <div class="carousel-slide">
+                  <img src="img/manutencao-eletrica.jpg" alt="Serviço interno de elétrica, trava e vidro elétrico na THOCA" width="750" height="1000" loading="lazy">
+                  <span class="carousel-pill">2/2 • Elétrica &amp; Portas</span>
+                </div>
+              </div>
+              <button class="carousel-nav prev" type="button" aria-label="Foto anterior">‹</button>
+              <button class="carousel-nav next" type="button" aria-label="Próxima foto">›</button>
             </div>
             <div class="card-body">
               <div>
@@ -598,10 +670,23 @@
             </figcaption>
           </figure>
           <figure class="photo-tile">
-            <img src="img/outlander-instagram.jpg" alt="SUV em atendimento na oficina THOCA — Instagram @oficina_thoca" width="1000" height="750" loading="lazy">
+            <div class="carousel" aria-label="Antes e Depois — Mitsubishi Outlander na THOCA">
+              <div class="carousel-track">
+                <div class="carousel-slide">
+                  <img src="img/outlander-instagram.jpg" alt="Antes — Mitsubishi Outlander na oficina THOCA" width="1000" height="750" loading="lazy">
+                  <span class="carousel-pill">1/2 • Antes (arraste →)</span>
+                </div>
+                <div class="carousel-slide">
+                  <img src="img/outlander-depois.jpg" alt="Depois — Mitsubishi Outlander finalizado na THOCA" width="1000" height="750" loading="lazy">
+                  <span class="carousel-pill">2/2 • Depois</span>
+                </div>
+              </div>
+              <button class="carousel-nav prev" type="button" aria-label="Foto anterior">‹</button>
+              <button class="carousel-nav next" type="button" aria-label="Próxima foto">›</button>
+            </div>
             <figcaption>
-              <strong>Estética & Mecânica Multimarcas</strong>
-              Veículos nacionais e importados com padrão de qualidade registrado no @oficina_thoca.
+              <strong>Antes &amp; Depois — Padrão @oficina_thoca</strong>
+              Arraste para ver o resultado final de estética, funilaria e acabamento na Barra Funda.
             </figcaption>
           </figure>
           <figure class="photo-tile">
@@ -713,6 +798,15 @@
         } else if (kind === "call" && SEND_TO_CALL) {
           window.gtag("event", "conversion", { send_to: SEND_TO_CALL });
         }
+        document.querySelectorAll(".carousel").forEach(function (car) {
+          const track = car.querySelector(".carousel-track");
+          car.querySelector(".prev").addEventListener("click", function () {
+            track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
+          });
+          car.querySelector(".next").addEventListener("click", function () {
+            track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
+          });
+        });
       });
     })();
   </script>
