@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>THOCA Centro Automotivo — Barra Funda, SP | Mecânica, Revisão, Insulfilm e Multimídia</title>
-  <meta name="description" content="Oficina mecânica e estética automotiva na Barra Funda, São Paulo. +20 anos de tradição. Revisão de viagem, troca de óleo, freios, suspensão, ar-condicionado, injeção, insulfilm e multimídia. Orçamento rápido no WhatsApp.">
+  <title>THOCA Centro Automotivo — Barra Funda, SP | Insulfilm, Multimídia e Mecânica</title>
+  <meta name="description" content="Insulfilm profissional, central multimídia (CarPlay e Android Auto), acessórios e mecânica completa na Barra Funda, São Paulo. +20 anos de tradição. Orçamento rápido no WhatsApp.">
   <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://pvgamileira.github.io/thoca-centro-automotivo/">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preload" as="image" href="img/insulfilm-suv.jpg">
   <link rel="icon" type="image/png" href="img/logo-thoca.png">
-  <meta property="og:title" content="THOCA Centro Automotivo — Barra Funda, SP">
-  <meta property="og:description" content="Revisão de Dezembro, Mecânica Completa, Insulfilm e Multimídia. Nota 4,5 no Google. Peça seu orçamento no WhatsApp.">
-  <meta property="og:image" content="https://pvgamileira.github.io/thoca-centro-automotivo/img/oficina-mecanica-elevador.jpg">
+  <meta property="og:title" content="THOCA Centro Automotivo — Barra Funda, SP | Insulfilm e Multimídia">
+  <meta property="og:description" content="Insulfilm com proteção UV, Central Multimídia (CarPlay/Android Auto), acessórios e mecânica na Barra Funda. Nota 4,5 no Google. Peça seu orçamento no WhatsApp.">
+  <meta property="og:image" content="https://pvgamileira.github.io/thoca-centro-automotivo/img/insulfilm-suv.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
 
@@ -28,7 +31,7 @@
     "@type": "AutoRepair",
     "name": "THOCA Serviços Automotivos",
     "image": "https://pvgamileira.github.io/thoca-centro-automotivo/img/fachada-thoca.jpg",
-    "description": "Centro automotivo completo na Barra Funda com mais de 20 anos de experiência em mecânica geral, revisão preventiva, freios, suspensão, injeção eletrônica, ar-condicionado, insulfilm, multimídia, funilaria e pintura.",
+    "description": "Centro automotivo na Barra Funda com mais de 20 anos de experiência em insulfilm automotivo, central multimídia (CarPlay e Android Auto), acessórios, elétrica e mecânica geral.",
     "telephone": "+55-11-96379-9060",
     "address": {
       "@type": "PostalAddress",
@@ -48,8 +51,8 @@
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": "Saturday",
-        "opens": "09:00",
-        "closes": "16:00"
+        "opens": "08:00",
+        "closes": "14:00"
       }
     ],
     "aggregateRating": {
@@ -79,7 +82,10 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -90,6 +96,10 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     img { display: block; max-width: 100%; height: auto; }
     .container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
 
@@ -166,7 +176,17 @@
       padding: clamp(2.4rem, 5.5vw, 4.2rem) 0 2.8rem;
       background:
         linear-gradient(180deg, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.95) 100%),
-        url("img/oficina-mecanica-elevador.jpg") center / cover no-repeat;
+        url("img/insulfilm-suv.jpg") center / cover no-repeat;
+    }
+    .hero.mode-insulfilm {
+      background:
+        linear-gradient(180deg, rgba(11, 17, 32, 0.82) 0%, rgba(11, 17, 32, 0.95) 100%),
+        url("img/insulfilm-suv.jpg") center / cover no-repeat;
+    }
+    .hero.mode-multimidia {
+      background:
+        linear-gradient(180deg, rgba(11, 17, 32, 0.82) 0%, rgba(11, 17, 32, 0.95) 100%),
+        url("img/acessorios-picape.jpg") center / cover no-repeat;
     }
     .hero-grid {
       display: grid;
@@ -193,7 +213,7 @@
       line-height: 1.12;
       letter-spacing: -0.02em;
     }
-    h1 span { color: var(--accent); }
+    h1 span, h1 .accent { color: var(--accent); }
     .hero-sub {
       margin: 0 0 1.45rem;
       color: var(--muted);
@@ -241,6 +261,10 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .quick-btn:hover { border-color: var(--whatsapp); transform: translateX(3px); }
+    .quick-btn.is-highlighted {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+    }
     .quick-btn span:last-child { color: var(--whatsapp); font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
 
     /* Sections */
@@ -266,6 +290,10 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+    .card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 18px 36px rgba(0, 0, 0, 0.45);
     }
     .card-media {
       aspect-ratio: 4 / 3;
@@ -294,8 +322,10 @@
       height: 100%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
       scrollbar-width: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel-track { scroll-behavior: smooth; }
     }
     .carousel-track::-webkit-scrollbar { display: none; }
     .carousel-slide {
@@ -385,6 +415,7 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
     }
+    .photo-tile img.img-fachada { object-position: center 15%; }
     .photo-tile figcaption {
       padding: 0.85rem 1rem;
       font-size: 0.88rem;
@@ -489,6 +520,13 @@
       .top-actions .btn-call { display: none; }
       .mobile-bar { display: grid; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html, .carousel-track { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -512,13 +550,13 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge">★ 4,5 no Google (46 avaliações) • Barra Funda, SP</div>
-          <h1>Mecânica, Revisão, <span>Insulfilm</span> e <span>Multimídia</span> com garantia e transparência</h1>
-          <p class="hero-sub">
-            Especialistas em estética e mecânica há mais de 20 anos na Barra Funda. Revisão de viagem para dezembro, serviços rápidos, freios, suspensão, ar-condicionado, injeção eletrônica, insulfilm profissional e central multimídia.
+          <div class="badge" id="hero-badge">★ 4,5 no Google (46 avaliações) • Barra Funda, SP</div>
+          <h1 id="hero-title"><span>Insulfilm</span>, <span>Multimídia</span> e Mecânica na Barra Funda com garantia</h1>
+          <p class="hero-sub" id="hero-sub">
+            Instalação profissional de película automotiva (UV e térmica), central multimídia (CarPlay e Android Auto), acessórios e mecânica completa na Rua Brigadeiro Galvão, 397. Mais de 20 anos de tradição e orçamento rápido no WhatsApp.
           </p>
           <div class="hero-ctas">
-            <a class="btn btn-wa" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
+            <a id="hero-wa-cta" class="btn btn-wa" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
               Pedir Orçamento no WhatsApp
             </a>
             <a class="btn btn-call" href="tel:+5511963799060" data-track="call">
@@ -536,11 +574,11 @@
           <h2>Qual serviço você precisa hoje?</h2>
           <p>Toque no serviço para falar direto com a oficina no WhatsApp:</p>
           <div class="quick-list">
-            <a class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Insulfilm%20Automotivo." target="_blank" rel="noopener" data-track="whatsapp">
+            <a id="quick-insulfilm" class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Insulfilm%20Automotivo." target="_blank" rel="noopener" data-track="whatsapp">
               <span>Insulfilm / Película Automotiva</span>
               <span>Orçar →</span>
             </a>
-            <a class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Central%20Multim%C3%ADdia%20%2F%20Acess%C3%B3rios." target="_blank" rel="noopener" data-track="whatsapp">
+            <a id="quick-multimidia" class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Central%20Multim%C3%ADdia%20%2F%20Acess%C3%B3rios." target="_blank" rel="noopener" data-track="whatsapp">
               <span>Central Multimídia, Alarme e Travas</span>
               <span>Orçar →</span>
             </a>
@@ -565,7 +603,7 @@
         </div>
 
         <div class="cards">
-          <article class="card">
+          <article class="card" id="servico-insulfilm">
             <div class="card-media">
               <img src="img/insulfilm-suv.jpg" alt="Aplicação profissional de insulfilm em SUV na THOCA" width="1000" height="750" loading="lazy">
             </div>
@@ -584,16 +622,20 @@
             </div>
           </article>
 
-          <article class="card">
-            <div class="carousel" aria-label="Fotos de Multimídia e Elétrica">
+          <article class="card" id="servico-multimidia">
+            <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Fotos de Multimídia e Elétrica">
               <div class="carousel-track">
                 <div class="carousel-slide">
                   <img src="img/multimidia-pulse.jpg" alt="Central multimídia com câmera de ré instalada na THOCA" width="562" height="1000" loading="lazy">
-                  <span class="carousel-pill">1/2 • Multimídia (arraste →)</span>
+                  <span class="carousel-pill">1/3 • Multimídia (arraste →)</span>
                 </div>
                 <div class="carousel-slide">
                   <img src="img/manutencao-eletrica.jpg" alt="Serviço interno de elétrica, trava e vidro elétrico na THOCA" width="750" height="1000" loading="lazy">
-                  <span class="carousel-pill">2/2 • Elétrica &amp; Portas</span>
+                  <span class="carousel-pill">2/3 • Elétrica &amp; Portas</span>
+                </div>
+                <div class="carousel-slide">
+                  <img src="img/acessorios-picape.jpg" alt="Instalação de acessórios e som na baia técnica da THOCA" width="1000" height="750" loading="lazy">
+                  <span class="carousel-pill">3/3 • Som &amp; Acessórios</span>
                 </div>
               </div>
               <button class="carousel-nav prev" type="button" aria-label="Foto anterior">‹</button>
@@ -635,7 +677,7 @@
 
           <article class="card">
             <div class="card-media">
-              <img src="img/manutencao-eletrica.jpg" alt="Manutenção mecânica de freios, suspensão, ar-condicionado e injeção na THOCA" width="750" height="1000" loading="lazy">
+              <img src="img/oficina-mecanica-elevador.jpg" alt="Manutenção mecânica de freios, suspensão, ar-condicionado e injeção na THOCA" width="1000" height="750" loading="lazy">
             </div>
             <div class="card-body">
               <div>
@@ -663,21 +705,21 @@
         </div>
         <div class="gallery-grid">
           <figure class="photo-tile">
-            <img src="img/fachada-thoca.jpg" alt="Fachada da THOCA Centro Automotivo na Rua Brigadeiro Galvão, 397" width="750" height="1000" loading="lazy">
+            <img class="img-fachada" src="img/fachada-thoca.jpg" alt="Fachada da THOCA Centro Automotivo na Rua Brigadeiro Galvão, 397" width="750" height="1000" loading="lazy">
             <figcaption>
               <strong>Nossa Fachada — Barra Funda</strong>
               Rua Brigadeiro Galvão, 397 • Fácil acesso pela Av. Pacaembu e Marginal Tietê.
             </figcaption>
           </figure>
           <figure class="photo-tile">
-            <div class="carousel" aria-label="Antes e Depois — Mitsubishi Outlander na THOCA">
+            <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Antes e Depois — Insulfilm na Mitsubishi Outlander na THOCA">
               <div class="carousel-track">
                 <div class="carousel-slide">
-                  <img src="img/outlander-instagram.jpg" alt="Antes — Mitsubishi Outlander na oficina THOCA" width="1000" height="750" loading="lazy">
+                  <img src="img/outlander-instagram.jpg" alt="Antes — Mitsubishi Outlander sem insulfilm na oficina THOCA" width="1000" height="750" loading="lazy">
                   <span class="carousel-pill">1/2 • Antes (arraste →)</span>
                 </div>
                 <div class="carousel-slide">
-                  <img src="img/outlander-depois.jpg" alt="Depois — Mitsubishi Outlander finalizado na THOCA" width="1000" height="750" loading="lazy">
+                  <img src="img/outlander-depois.jpg" alt="Depois — Mitsubishi Outlander com insulfilm aplicado na THOCA" width="1000" height="750" loading="lazy">
                   <span class="carousel-pill">2/2 • Depois</span>
                 </div>
               </div>
@@ -685,8 +727,8 @@
               <button class="carousel-nav next" type="button" aria-label="Próxima foto">›</button>
             </div>
             <figcaption>
-              <strong>Antes &amp; Depois — Padrão @oficina_thoca</strong>
-              Arraste para ver o resultado final de estética, funilaria e acabamento na Barra Funda.
+              <strong>Antes &amp; Depois — Aplicação de Insulfilm</strong>
+              Arraste para ver o resultado final da película automotiva instalada na Barra Funda.
             </figcaption>
           </figure>
           <figure class="photo-tile">
@@ -705,14 +747,14 @@
       </div>
     </section>
 
-    <section aria-label="Chamada de revisão de fim de ano">
+    <section aria-label="Orçamento rápido no WhatsApp">
       <div class="container">
         <div class="banner">
           <div>
-            <h2>Vai viajar neste fim de ano? Faça seu check-up sem surpresas.</h2>
-            <p>Envie o modelo do seu carro e o que precisa pelo WhatsApp. Respondemos rápido com orientação honesta e orçamento transparente.</p>
+            <h2 id="banner-title">Quer instalar Insulfilm ou Multimídia ainda esta semana?</h2>
+            <p id="banner-sub">Envie o modelo e o ano do seu carro pelo WhatsApp. Respondemos rápido com valor fechado e encaixe na Barra Funda.</p>
           </div>
-          <a class="btn btn-accent" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vou%20viajar%20em%20dezembro%20e%20quero%20fazer%20um%20check-up%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
+          <a id="banner-wa-cta" class="btn btn-accent" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Insulfilm%20ou%20Multim%C3%ADdia%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
             Chamar no WhatsApp Agora
           </a>
         </div>
@@ -736,7 +778,7 @@
           <div class="info-box">
             <h3>Horário de Funcionamento</h3>
             <p><strong>Segunda a Sexta:</strong> 08:00 às 18:00</p>
-            <p><strong>Sábado:</strong> 09:00 às 16:00</p>
+            <p><strong>Sábado:</strong> 08:00 às 14:00 (ordem de chegada e encaixes)</p>
             <p><strong>Domingo:</strong> Fechado</p>
           </div>
           <div class="info-box">
@@ -781,7 +823,7 @@
   </footer>
 
   <div class="mobile-bar" aria-label="Ações rápidas de contato">
-    <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a>
+    <a id="mobile-wa-cta" class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a>
     <a class="btn btn-call btn-sm" href="tel:+5511963799060" data-track="call">Ligar Agora</a>
   </div>
 
@@ -789,25 +831,188 @@
     (function () {
       const SEND_TO_WHATSAPP = "AW-16976664359/4dunCM71qMcdEKeujZ8_";
       const SEND_TO_CALL = "";
-      document.addEventListener("click", function (ev) {
-        const link = ev.target.closest("a[data-track]");
-        if (!link || typeof window.gtag !== "function") return;
-        const kind = link.getAttribute("data-track");
-        if (kind === "whatsapp" && SEND_TO_WHATSAPP) {
-          window.gtag("event", "conversion", { send_to: SEND_TO_WHATSAPP });
-        } else if (kind === "call" && SEND_TO_CALL) {
-          window.gtag("event", "conversion", { send_to: SEND_TO_CALL });
+      const WA_BASE = "https://wa.me/5511963799060?text=";
+
+      const SERVICE_MODES = {
+        insulfilm: {
+          badge: "★ 4,5 no Google (46 avaliações) • Especialista em Insulfilm na Barra Funda",
+          titlePrefix: "Insulfilm Automotivo ",
+          titleAccent: "Sem Bolhas e com Garantia",
+          titleSuffix: " na Barra Funda",
+          sub: "Películas profissionais, nano-cerâmica, proteção UV e redução térmica com acabamento limpo e instalação no mesmo dia na Rua Brigadeiro Galvão, 397.",
+          ctaText: "Orçar Insulfilm no WhatsApp",
+          waText: "Olá! Vim pelo Google Ads e quero orçamento de Insulfilm Automotivo na THOCA.",
+          bannerTitle: "Quer aplicar Insulfilm ainda hoje ou neste sábado?",
+          bannerSub: "Informe o modelo e o ano do seu carro no WhatsApp e receba as opções de película com valor fechado.",
+          bannerCtaText: "Orçar Insulfilm Agora",
+          cardId: "servico-insulfilm",
+          quickId: "quick-insulfilm",
+          heroClass: "mode-insulfilm"
+        },
+        multimidia: {
+          badge: "★ 4,5 no Google (46 avaliações) • Multimídia e Acessórios na Barra Funda",
+          titlePrefix: "Central Multimídia ",
+          titleAccent: "CarPlay e Android Auto",
+          titleSuffix: " Instalados com Garantia",
+          sub: "Instalação completa com moldura e chicote originais, câmera de ré, alarme Pósitron, trava e vidro elétrico sem corte de fio na Rua Brigadeiro Galvão, 397.",
+          ctaText: "Orçar Multimídia no WhatsApp",
+          waText: "Olá! Vim pelo Google Ads e quero orçamento de Central Multimídia / Acessórios na THOCA.",
+          bannerTitle: "Quer instalar Multimídia ou Acessórios com garantia única?",
+          bannerSub: "Envie o modelo e o ano do seu veículo no WhatsApp para confirmar compatibilidade de moldura, chicote e horário na Barra Funda.",
+          bannerCtaText: "Orçar Multimídia Agora",
+          cardId: "servico-multimidia",
+          quickId: "quick-multimidia",
+          heroClass: "mode-multimidia"
         }
+      };
+
+      function applyServiceMode() {
+        if (typeof window === "undefined" || typeof document === "undefined") return;
+        const search = window.location && typeof window.location.search === "string"
+          ? window.location.search
+          : "";
+        const params = new URLSearchParams(search);
+        const raw = params.get("s");
+        const key = raw ? String(raw).trim().toLowerCase() : "";
+        const mode = Object.prototype.hasOwnProperty.call(SERVICE_MODES, key)
+          ? SERVICE_MODES[key]
+          : null;
+        if (!mode) return;
+
+        const hero = document.querySelector(".hero");
+        if (hero && hero.classList) hero.classList.add(mode.heroClass);
+
+        const badge = document.getElementById("hero-badge");
+        if (badge) badge.textContent = mode.badge;
+
+        const heroTitle = document.getElementById("hero-title");
+        if (heroTitle) {
+          if (
+            typeof document.createElement === "function" &&
+            typeof document.createTextNode === "function" &&
+            typeof heroTitle.appendChild === "function"
+          ) {
+            heroTitle.textContent = "";
+            heroTitle.appendChild(document.createTextNode(mode.titlePrefix));
+            const accentSpan = document.createElement("span");
+            accentSpan.className = "accent";
+            accentSpan.textContent = mode.titleAccent;
+            heroTitle.appendChild(accentSpan);
+            heroTitle.appendChild(document.createTextNode(mode.titleSuffix));
+          } else {
+            heroTitle.textContent = mode.titlePrefix + mode.titleAccent + mode.titleSuffix;
+          }
+        }
+
+        const heroSub = document.getElementById("hero-sub");
+        if (heroSub) heroSub.textContent = mode.sub;
+
+        const waHref = WA_BASE + encodeURIComponent(mode.waText);
+        const heroWaCta = document.getElementById("hero-wa-cta");
+        if (heroWaCta) {
+          heroWaCta.textContent = mode.ctaText;
+          heroWaCta.setAttribute("href", waHref);
+        }
+
+        const mobileWaCta = document.getElementById("mobile-wa-cta");
+        if (mobileWaCta) mobileWaCta.setAttribute("href", waHref);
+
+        const bannerTitle = document.getElementById("banner-title");
+        if (bannerTitle) bannerTitle.textContent = mode.bannerTitle;
+
+        const bannerSub = document.getElementById("banner-sub");
+        if (bannerSub) bannerSub.textContent = mode.bannerSub;
+
+        const bannerWaCta = document.getElementById("banner-wa-cta");
+        if (bannerWaCta) {
+          bannerWaCta.textContent = mode.bannerCtaText;
+          bannerWaCta.setAttribute("href", waHref);
+        }
+
+        const cardEl = document.getElementById(mode.cardId);
+        if (cardEl && cardEl.classList) cardEl.classList.add("is-highlighted");
+
+        const quickEl = document.getElementById(mode.quickId);
+        if (quickEl && quickEl.classList) quickEl.classList.add("is-highlighted");
+      }
+
+      function initCarousels() {
+        if (typeof document === "undefined") return;
+        const reduced =
+          typeof window !== "undefined" &&
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const behavior = reduced ? "auto" : "smooth";
+
         document.querySelectorAll(".carousel").forEach(function (car) {
+          if (car.dataset && car.dataset.carouselBound === "1") return;
+          if (car.dataset) car.dataset.carouselBound = "1";
           const track = car.querySelector(".carousel-track");
-          car.querySelector(".prev").addEventListener("click", function () {
-            track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
-          });
-          car.querySelector(".next").addEventListener("click", function () {
-            track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
-          });
+          const prevBtn = car.querySelector(".prev");
+          const nextBtn = car.querySelector(".next");
+          if (!track) return;
+
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (
+                track.scrollWidth > track.clientWidth &&
+                track.scrollLeft <= 2 &&
+                typeof track.scrollTo === "function"
+              ) {
+                track.scrollTo({ left: track.scrollWidth, behavior: behavior });
+              } else if (typeof track.scrollBy === "function") {
+                track.scrollBy({ left: -track.clientWidth, behavior: behavior });
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              if (
+                track.scrollWidth > track.clientWidth &&
+                track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 &&
+                typeof track.scrollTo === "function"
+              ) {
+                track.scrollTo({ left: 0, behavior: behavior });
+              } else if (typeof track.scrollBy === "function") {
+                track.scrollBy({ left: track.clientWidth, behavior: behavior });
+              }
+            });
+          }
         });
-      });
+      }
+
+      function initTracking() {
+        if (typeof document === "undefined") return;
+        document.addEventListener("click", function (ev) {
+          if (!ev || !ev.target || typeof ev.target.closest !== "function") return;
+          const link = ev.target.closest("a[data-track]");
+          if (!link || typeof window === "undefined" || typeof window.gtag !== "function") return;
+          const kind = link.getAttribute("data-track");
+          if (kind === "whatsapp" && SEND_TO_WHATSAPP) {
+            window.gtag("event", "conversion", {
+              send_to: SEND_TO_WHATSAPP,
+              transport_type: "beacon"
+            });
+          } else if (kind === "call") {
+            if (SEND_TO_CALL) {
+              window.gtag("event", "conversion", {
+                send_to: SEND_TO_CALL,
+                transport_type: "beacon"
+              });
+            } else {
+              window.gtag("event", "phone_click", {
+                event_category: "engagement",
+                event_label: "tel_5511963799060",
+                transport_type: "beacon"
+              });
+            }
+          }
+        });
+      }
+
+      applyServiceMode();
+      initCarousels();
+      initTracking();
     })();
   </script>
 </body>
