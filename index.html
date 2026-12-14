@@ -515,13 +515,328 @@
       gap: 0.65rem;
     }
 
+    /* ========== THOCA LP 3D, KINETIC STATS, BEFORE/AFTER & REAL INSTAGRAM ========== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+    #thocaParticlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+    .quote-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+      background:
+        radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 122, 0, 0.16), transparent 65%),
+        var(--surface, #161b26);
+    }
+    .quote-card:hover {
+      border-color: rgba(255, 122, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 122, 0, 0.14);
+    }
+    .hero-visual-preview {
+      position: relative;
+      margin: 0 0 1rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 122, 0, 0.28);
+      aspect-ratio: 16 / 8.5;
+      background: #0d1119;
+    }
+    .hero-visual-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quote-card:hover .hero-visual-preview img {
+      transform: scale(1.04);
+    }
+    .hero-visual-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: rgba(15, 17, 23, 0.84);
+      border: 1px solid rgba(255, 122, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Faixa de Credibilidade Cinética */
+    .kinetic-stats-bar {
+      padding: 1.15rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(255, 122, 0, 0.05), rgba(15, 17, 23, 0.4));
+    }
+    .kinetic-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .k-stat-card {
+      background: rgba(30, 34, 45, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+    }
+    .k-stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 122, 0, 0.42);
+    }
+    .k-stat-num {
+      display: block;
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 900;
+      color: #FF7A00;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .k-stat-lbl {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    /* Comparador Interativo Antes & Depois */
+    .ba-section {
+      padding: 3.2rem 0;
+    }
+    .ba-shell {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .ba-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 122, 0, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      aspect-ratio: 4 / 3;
+      background: #0f1117;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 var(--ba-pos, 50%));
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--ba-pos, 50%);
+      width: 2px;
+      background: #FF7A00;
+      box-shadow: 0 0 14px rgba(255, 122, 0, 0.9);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--ba-pos, 50%);
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #FF7A00;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 122, 0, 0.55);
+      pointer-events: none;
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 4;
+    }
+    .ba-pill {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(15, 17, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ba-pill.left { left: 12px; }
+    .ba-pill.right { right: 12px; border-color: rgba(255, 122, 0, 0.6); color: #FF9F43; }
+    .ba-info-box {
+      background: rgba(30, 34, 45, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .ba-switch-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ba-switch-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 17, 23, 0.7);
+      color: #CBD5E1;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .ba-switch-btn.active {
+      background: rgba(255, 122, 0, 0.18);
+      border-color: #FF7A00;
+      color: #fff;
+    }
+
+    /* Galeria Prova Social Real do Instagram (@oficina_thoca) */
+    .ig-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.4rem;
+    }
+    .ig-proof-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #161b26;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .ig-proof-card:hover {
+      transform: perspective(700px) translateY(-5px) rotateX(1.5deg);
+      border-color: rgba(255, 122, 0, 0.55);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+    }
+    .ig-proof-thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0f1117;
+    }
+    .ig-proof-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ig-proof-card:hover .ig-proof-thumb img {
+      transform: scale(1.06);
+    }
+    .ig-proof-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(15, 17, 23, 0.85);
+      border: 1px solid rgba(255, 122, 0, 0.55);
+      color: #fff;
+    }
+    .ig-proof-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .ig-proof-body strong {
+      font-size: 0.84rem;
+      line-height: 1.25;
+      color: #F8FAFC;
+    }
+    .ig-proof-body span {
+      font-size: 0.74rem;
+      color: #94A3B8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Scroll Reveal GPU-only */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .ig-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ba-shell { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; }
       .top-actions .btn-call { display: none; }
       .mobile-bar { display: grid; }
+      .kinetic-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .ig-proof-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html, .carousel-track { scroll-behavior: auto; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+      #thocaParticlesCanvas { display: none !important; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -548,6 +863,7 @@
 
   <main id="topo">
     <section class="hero">
+      <canvas id="thocaParticlesCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="badge" id="hero-badge">★ 4,5 no Google (46 avaliações) • Barra Funda, SP</div>
@@ -570,7 +886,11 @@
           </div>
         </div>
 
-        <aside class="quote-card" aria-label="Orçamento rápido por serviço">
+        <aside class="quote-card" id="heroTiltCard" aria-label="Orçamento rápido por serviço">
+          <div class="hero-visual-preview">
+            <img id="heroPreviewImg" src="img/hero-suv.webp" alt="Insulfilm e Multimídia instalados com acabamento profissional na THOCA Barra Funda" width="800" height="425" fetchpriority="high">
+            <span class="hero-visual-tag" id="heroPreviewTag">🔥 Acabamento Profissional • Barra Funda</span>
+          </div>
           <h2>Qual serviço você precisa hoje?</h2>
           <p>Toque no serviço para falar direto com a oficina no WhatsApp:</p>
           <div class="quick-list">
@@ -579,7 +899,7 @@
               <span>Orçar →</span>
             </a>
             <a id="quick-multimidia" class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20or%C3%A7amento%20de%20Central%20Multim%C3%ADdia%20%2F%20Acess%C3%B3rios." target="_blank" rel="noopener" data-track="whatsapp">
-              <span>Central Multimídia, Alarme e Travas</span>
+              <span>Central Multimídia, CarPlay e Som</span>
               <span>Orçar →</span>
             </a>
             <a class="quick-btn" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20Google%20e%20quero%20agendar%20Revis%C3%A3o%20de%20Dezembro%20%2F%20Troca%20de%20%C3%93leo." target="_blank" rel="noopener" data-track="whatsapp">
@@ -592,6 +912,55 @@
             </a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="kinetic-stats-bar" aria-label="Indicadores de confiança THOCA">
+      <div class="container kinetic-stats-grid">
+        <div class="k-stat-card">
+          <span class="k-stat-num" data-count-to="20" data-prefix="+" data-suffix=" Anos">+20 Anos</span>
+          <span class="k-stat-lbl">Tradição na Barra Funda</span>
+        </div>
+        <div class="k-stat-card">
+          <span class="k-stat-num" data-count-to="4.5" data-decimals="1" data-suffix=" ★">4.5 ★</span>
+          <span class="k-stat-lbl">46 Avaliações no Google</span>
+        </div>
+        <div class="k-stat-card">
+          <span class="k-stat-num" data-count-to="100" data-suffix="%">100%</span>
+          <span class="k-stat-lbl">Garantia de Instalação</span>
+        </div>
+        <div class="k-stat-card">
+          <span class="k-stat-num" data-count-to="7" data-prefix="0" data-suffix="h00">07h00</span>
+          <span class="k-stat-lbl">Recepção Antecipada (Seg–Sex)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ba-section reveal-on-scroll" id="comparador-antes-depois" aria-label="Comparador interativo Antes e Depois de Insulfilm">
+      <div class="container ba-shell">
+        <div class="ba-stage" id="baStage" style="--ba-pos: 52%;">
+          <img id="baImgBefore" src="img/instagram/outlander-antes.webp" alt="Antes da aplicação de Insulfilm G5 na Mitsubishi Outlander" width="1200" height="900" loading="lazy">
+          <div class="ba-after-clip">
+            <img id="baImgAfter" src="img/instagram/outlander-depois.webp" alt="Depois da aplicação de Insulfilm G5 na Mitsubishi Outlander na THOCA" width="1200" height="900" loading="lazy">
+          </div>
+          <span class="ba-pill left">ANTES</span>
+          <span class="ba-pill right">DEPOIS • THOCA</span>
+          <div class="ba-divider"></div>
+          <div class="ba-handle" aria-hidden="true">↔</div>
+          <input type="range" id="baRangeSlider" class="ba-range" min="5" max="95" value="52" aria-label="Arraste para comparar antes e depois do insulfilm">
+        </div>
+        <div class="ba-info-box">
+          <span class="badge" style="align-self:flex-start;">Transformação Real • Arraste para Comparar</span>
+          <h2 style="margin:0; font-size:clamp(1.35rem, 2.5vw, 1.8rem);">Privacidade, Conforto Térmico e Acabamento Sem Bolhas</h2>
+          <p style="margin:0; color:#CBD5E1; font-size:0.94rem;">Arraste o controle sobre a foto para ver a diferença real da película instalada na THOCA — proteção UV, redução de calor e acabamento original no mesmo dia.</p>
+          <div class="ba-switch-row">
+            <button type="button" class="ba-switch-btn active" data-ba-preset="outlander">Outlander GT (Real @oficina_thoca)</button>
+            <button type="button" class="ba-switch-btn" data-ba-preset="suv">Simulação Térmica SUV</button>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vi%20o%20Antes%20e%20Depois%20no%20site%20e%20quero%20or%C3%A7amento%20de%20Insulfilm%20na%20THOCA." target="_blank" rel="noopener" data-track="whatsapp">
+            Quero Esse Resultado no Meu Carro
+          </a>
+        </div>
       </div>
     </section>
 
@@ -738,6 +1107,65 @@
               Reparo completo, martelinho de ouro e estética automotiva no mesmo endereço.
             </figcaption>
           </figure>
+        </div>
+
+        <div id="instagram-real" class="reveal-on-scroll" style="margin-top: 2.2rem;">
+          <div class="section-head" style="margin-bottom: 0.4rem;">
+            <h2>Direto da Oficina • @oficina_thoca</h2>
+            <p>Serviços reais publicados no nosso Instagram — clique em qualquer trabalho para assistir no perfil oficial.</p>
+          </div>
+          <div class="ig-proof-grid">
+            <a class="ig-proof-card" href="https://www.instagram.com/reel/Dg7wNYjsNnA/" target="_blank" rel="noopener">
+              <div class="ig-proof-thumb">
+                <img src="img/instagram/corcel-reel-capa.webp" alt="Corcel clássico com troca completa de insulfilm na THOCA" width="720" height="1280" loading="lazy">
+                <span class="ig-proof-badge">▶ Reel Novo</span>
+              </div>
+              <div class="ig-proof-body">
+                <strong>Corcel Clássico — Insulfilm</strong>
+                <span>Troca completa do insulfilm com acabamento impecável na Barra Funda.</span>
+              </div>
+            </a>
+            <a class="ig-proof-card" href="https://www.instagram.com/p/DfDfk3-lDzg/" target="_blank" rel="noopener">
+              <div class="ig-proof-thumb">
+                <img src="img/instagram/outlander-depois.webp" alt="Mitsubishi Outlander GT com insulfilm G5 alta performance" width="1200" height="900" loading="lazy">
+                <span class="ig-proof-badge">Insulfilm G5</span>
+              </div>
+              <div class="ig-proof-body">
+                <strong>Outlander GT — Filme G5</strong>
+                <span>Película de alta performance com privacidade e redução térmica.</span>
+              </div>
+            </a>
+            <a class="ig-proof-card" href="https://www.instagram.com/reel/DWEsWaGkSkE/" target="_blank" rel="noopener">
+              <div class="ig-proof-thumb">
+                <img src="img/instagram/pulse-camera-re-multimidia.webp" alt="Fiat Pulse com câmera de ré integrada e película antivandalismo" width="480" height="854" loading="lazy">
+                <span class="ig-proof-badge">▶ Multimídia</span>
+              </div>
+              <div class="ig-proof-body">
+                <strong>Fiat Pulse — Câmera &amp; Película</strong>
+                <span>Câmera de ré na multimídia original + película antivandalismo.</span>
+              </div>
+            </a>
+            <a class="ig-proof-card" href="https://www.instagram.com/reel/DKxlgcKyoMz/" target="_blank" rel="noopener">
+              <div class="ig-proof-thumb">
+                <img src="img/instagram/rangerover-multimidia.webp" alt="Range Rover com kit multimídia Pioneer e volante em couro" width="360" height="640" loading="lazy">
+                <span class="ig-proof-badge">▶ Pioneer</span>
+              </div>
+              <div class="ig-proof-body">
+                <strong>Range Rover — Kit Pioneer</strong>
+                <span>Instalação completa de multimídia Pioneer + revestimento de volante.</span>
+              </div>
+            </a>
+            <a class="ig-proof-card" href="https://www.instagram.com/reel/DMp957bsVh4/" target="_blank" rel="noopener">
+              <div class="ig-proof-thumb">
+                <img src="img/instagram/compass-funilaria-polimento.webp" alt="Jeep Compass com funilaria, pintura e polimento na THOCA" width="360" height="640" loading="lazy">
+                <span class="ig-proof-badge">▶ Estética</span>
+              </div>
+              <div class="ig-proof-body">
+                <strong>Jeep Compass — Acabamento</strong>
+                <span>Funilaria, pintura e polimento com alinhamento de fábrica.</span>
+              </div>
+            </a>
+          </div>
         </div>
 
         <div class="ig-strip">
@@ -1010,9 +1438,151 @@
         });
       }
 
+      function initInteractive3DAndMotion() {
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // 1. Dynamic Hero Preview image based on ?s=multimidia
+        const params = new URLSearchParams(window.location.search);
+        const sParam = (params.get("s") || "").toLowerCase();
+        const prevImg = document.getElementById("heroPreviewImg");
+        const prevTag = document.getElementById("heroPreviewTag");
+        if (prevImg && sParam === "multimidia") {
+          prevImg.src = "img/hero-multimidia.webp";
+          prevImg.alt = "Central Multimídia CarPlay e Android Auto instalada na THOCA Barra Funda";
+          if (prevTag) prevTag.textContent = "⚡ CarPlay & Android Auto • Barra Funda";
+        }
+
+        // 2. Interactive Before / After Slider + Preset Switcher
+        const baStage = document.getElementById("baStage");
+        const baRange = document.getElementById("baRangeSlider");
+        if (baStage && baRange) {
+          baRange.addEventListener("input", function () {
+            baStage.style.setProperty("--ba-pos", baRange.value + "%");
+          });
+          document.querySelectorAll(".ba-switch-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              document.querySelectorAll(".ba-switch-btn").forEach(function (b) { b.classList.remove("active"); });
+              btn.classList.add("active");
+              const preset = btn.getAttribute("data-ba-preset");
+              const imgB = document.getElementById("baImgBefore");
+              const imgA = document.getElementById("baImgAfter");
+              if (preset === "suv" && imgB && imgA) {
+                imgB.src = "img/hero-ba-antes.webp";
+                imgA.src = "img/hero-ba-depois.webp";
+              } else if (imgB && imgA) {
+                imgB.src = "img/instagram/outlander-antes.webp";
+                imgA.src = "img/instagram/outlander-depois.webp";
+              }
+            });
+          });
+        }
+
+        if (reduceMotion) {
+          document.querySelectorAll(".reveal-on-scroll").forEach(function (el) { el.classList.add("is-visible"); });
+          return;
+        }
+
+        // 3. 3D Perspective Tilt + Spotlight on Hero Card
+        const tiltCard = document.getElementById("heroTiltCard");
+        if (tiltCard && window.matchMedia("(pointer: fine)").matches) {
+          tiltCard.addEventListener("pointermove", function (e) {
+            const r = tiltCard.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const rotY = (px - 0.5) * 6;
+            const rotX = (0.5 - py) * 5;
+            tiltCard.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+            tiltCard.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            tiltCard.style.transform = "perspective(900px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg)";
+          });
+          tiltCard.addEventListener("pointerleave", function () {
+            tiltCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+          });
+        }
+
+        // 4. Lightweight Ambient Orange Metallic Particles (<30 particles, GPU-friendly)
+        const canvas = document.getElementById("thocaParticlesCanvas");
+        if (canvas && canvas.getContext) {
+          const ctx = canvas.getContext("2d");
+          let w = 0, h = 0;
+          const pts = [];
+          function resize() {
+            w = canvas.width = canvas.offsetWidth || window.innerWidth;
+            h = canvas.height = canvas.offsetHeight || 520;
+          }
+          resize();
+          window.addEventListener("resize", resize, { passive: true });
+          const count = w < 640 ? 14 : 26;
+          for (let i = 0; i < count; i++) {
+            pts.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: -0.15 - Math.random() * 0.3,
+              r: 1.1 + Math.random() * 2.1,
+              a: 0.18 + Math.random() * 0.45
+            });
+          }
+          function tick() {
+            if (document.hidden) { requestAnimationFrame(tick); return; }
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < pts.length; i++) {
+              const p = pts[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+              if (p.x < -10) p.x = w + 10;
+              if (p.x > w + 10) p.x = -10;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255, 122, 0, " + p.a + ")";
+              ctx.fill();
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        // 5. Scroll Reveal + Kinetic Counter Typography
+        if ("IntersectionObserver" in window) {
+          const revObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revObs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll(".reveal-on-scroll").forEach(function (el) { revObs.observe(el); });
+
+          const statObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = parseFloat(el.getAttribute("data-count-to") || "0");
+              const dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+              const pre = el.getAttribute("data-prefix") || "";
+              const suf = el.getAttribute("data-suffix") || "";
+              const start = performance.now();
+              const dur = 680;
+              function anim(now) {
+                const t = Math.min(1, (now - start) / dur);
+                const val = target * (1 - Math.pow(1 - t, 3));
+                el.textContent = pre + val.toFixed(dec) + suf;
+                if (t < 1) requestAnimationFrame(anim);
+              }
+              requestAnimationFrame(anim);
+              statObs.unobserve(el);
+            });
+          }, { threshold: 0.3 });
+          document.querySelectorAll(".k-stat-num[data-count-to]").forEach(function (el) { statObs.observe(el); });
+        }
+      }
+
       applyServiceMode();
       initCarousels();
       initTracking();
+      initInteractive3DAndMotion();
     })();
   </script>
 </body>

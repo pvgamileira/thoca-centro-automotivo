@@ -1,0 +1,98 @@
+{
+  "account": "@oficina_thoca",
+  "source": "Instagram Graph API (read-only)",
+  "generated": "2026-12-14",
+  "items": [
+    {
+      "filename": "corcel-reel-capa.webp",
+      "relative_path": "img/instagram/corcel-reel-capa.webp",
+      "title": "Corcel clássico — Antes vs Depois (Reel)",
+      "service_category": "insulfilm",
+      "caption_excerpt": "Você deixaria um clássico desses sem proteção? 🔥 Fizemos a troca completa do insulfilm nesse Corcel — do vidro totalmente exposto ao acabame…",
+      "permalink": "https://www.instagram.com/reel/Dg7wNYjsNnA/",
+      "published_at": "2026-12-14T15:16:15+0000",
+      "media_type": "Reel",
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 89372
+    },
+    {
+      "filename": "corcel-insulfilm-frame.webp",
+      "relative_path": "img/instagram/corcel-insulfilm-frame.webp",
+      "title": "Corcel clássico com insulfilm novo",
+      "service_category": "insulfilm",
+      "caption_excerpt": "Você deixaria um clássico desses sem proteção? 🔥 Fizemos a troca completa do insulfilm nesse Corcel — do vidro totalmente exposto ao acabame…",
+      "permalink": "https://www.instagram.com/reel/Dg7wNYjsNnA/",
+      "published_at": "2026-12-14T15:16:15+0000",
+      "media_type": "Reel",
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 103666
+    },
+    {
+      "filename": "outlander-antes.webp",
+      "relative_path": "img/instagram/outlander-antes.webp",
+      "title": "Outlander GT — antes (filme G5)",
+      "service_category": "insulfilm",
+      "caption_excerpt": "Outlander GT filme G5 alta performance!",
+      "permalink": "https://www.instagram.com/p/DfDfk3-lDzg/",
+      "published_at": "2026-10-28T22:21:33+0000",
+      "media_type": "Carrossel",
+      "width": 1200,
+      "height": 900,
+      "size_bytes": 134460
+    },
+    {
+      "filename": "outlander-depois.webp",
+      "relative_path": "img/instagram/outlander-depois.webp",
+      "title": "Outlander GT — depois (filme G5)",
+      "service_category": "insulfilm",
+      "caption_excerpt": "Outlander GT filme G5 alta performance!",
+      "permalink": "https://www.instagram.com/p/DfDfk3-lDzg/",
+      "published_at": "2026-10-28T22:21:33+0000",
+      "media_type": "Carrossel",
+      "width": 1200,
+      "height": 900,
+      "size_bytes": 149986
+    },
+    {
+      "filename": "pulse-camera-re-multimidia.webp",
+      "relative_path": "img/instagram/pulse-camera-re-multimidia.webp",
+      "title": "Fiat Pulse — câmera de ré na multimídia original",
+      "service_category": "multimidia",
+      "caption_excerpt": "​O Fiat Pulse ficou completo! 💎 ​Mais do que acessórios, entregamos tranquilidade. Instalamos a película antivandalismo para garantir proteç…",
+      "permalink": "https://www.instagram.com/reel/DWEsWaGkSkE/",
+      "published_at": "2026-03-19T16:50:39+0000",
+      "media_type": "Reel",
+      "width": 480,
+      "height": 854,
+      "size_bytes": 23178
+    },
+    {
+      "filename": "rangerover-multimidia.webp",
+      "relative_path": "img/instagram/rangerover-multimidia.webp",
+      "title": "Range Rover — multimídia Pioneer + volante em couro",
+      "service_category": "multimidia",
+      "caption_excerpt": "Transformamos essa Range Rover 2009 com a instalação de um kit multimídia completo da Pioneer e a troca do revestimento de couro no volante,…",
+      "permalink": "https://www.instagram.com/reel/DKxlgcKyoMz/",
+      "published_at": "2025-06-11T20:59:46+0000",
+      "media_type": "Reel",
+      "width": 360,
+      "height": 640,
+      "size_bytes": 18624
+    },
+    {
+      "filename": "compass-funilaria-polimento.webp",
+      "relative_path": "img/instagram/compass-funilaria-polimento.webp",
+      "title": "Jeep Compass — funilaria, pintura e polimento",
+      "service_category": "estetica",
+      "caption_excerpt": "🚗 Serviço completo de funilaria e pintura nessa Jeep Compass! Corrigimos tampa traseira, paralama e três portas — tudo feito com alinhamento…",
+      "permalink": "https://www.instagram.com/reel/DMp957bsVh4/",
+      "published_at": "2025-07-28T15:13:15+0000",
+      "media_type": "Reel",
+      "width": 360,
+      "height": 640,
+      "size_bytes": 29288
+    }
+  ]
+}
