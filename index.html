@@ -1479,6 +1479,10 @@
           prevImg.alt = "Central Multimídia CarPlay e Android Auto instalada na THOCA Barra Funda";
           if (prevTag) prevTag.textContent = "⚡ CarPlay & Android Auto • Barra Funda";
         }
+        if (sParam === "multimidia") {
+          const baSection = document.getElementById("comparador-antes-depois");
+          if (baSection) baSection.style.display = "none";
+        }
 
         // 2. Interactive Before / After Slider + Preset Switcher
         const baStage = document.getElementById("baStage");
