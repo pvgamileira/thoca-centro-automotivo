@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preload" as="image" href="img/generated/hero-bg-cinematic.webp" fetchpriority="high">
   <link rel="icon" type="image/png" href="img/logo-thoca.png">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 
   <meta property="og:url" content="https://oficinathoca.com.br/">
   <meta property="og:title" content="THOCA Centro Automotivo — Barra Funda, SP | Insulfilm e Multimídia">
@@ -110,7 +110,10 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <a class="badge badge-link hero-anim-1" id="hero-badge" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener" title="Ver avaliações reais da THOCA no Google Maps"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">★ 4,5 no Google (48 avaliações) • Barra Funda, SP</span> <span class="badge-ext" aria-hidden="true">↗</span></a>
+          <div class="hero-badges-row hero-anim-1">
+            <a class="badge badge-link" id="hero-badge" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener" title="Ver avaliações reais da THOCA no Google Maps"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">★ 4,5 no Google (48 avaliações) • Barra Funda, SP</span> <span class="badge-ext" aria-hidden="true">↗</span></a>
+            <span class="status-pill is-open" id="hero-status-pill" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="hero-status-text">Seg–Sex 08:00–18:00 • Sáb 08:00–14:00</span></span>
+          </div>
           <h1 class="hero-anim-2" id="hero-title"><span>Insulfilm</span>, <span>Multimídia</span> e Mecânica na Barra Funda com garantia</h1>
           <p class="hero-sub hero-anim-3" id="hero-sub">
             Instalação profissional de película automotiva (UV e térmica), central multimídia (CarPlay e Android Auto), acessórios e mecânica completa na Rua Brigadeiro Galvão, 397. Mais de 20 anos de tradição e orçamento rápido no WhatsApp.
@@ -579,6 +582,45 @@
       </div>
     </section>
 
+    <section id="avaliacoes" class="reviews-section">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <span class="section-eyebrow">Avaliações Verificadas</span>
+          <h2>O Que Nossos Clientes Dizem no Google</h2>
+          <p>Nota real da oficina na Barra Funda e comentários direto da ficha oficial da THOCA no Google Maps.</p>
+        </div>
+
+        <div class="reviews-summary-bar reveal-on-scroll">
+          <div class="reviews-summary-meta">
+            <span class="reviews-score-badge" id="reviews-rating-score">4,5 ★</span>
+            <span class="reviews-count-text" id="reviews-rating-count">48 avaliações no Google</span>
+            <span class="status-pill is-open" id="reviews-open-status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="reviews-open-status-text">Seg–Sex 08:00–18:00 • Sáb 08:00–14:00</span></span>
+          </div>
+          <a id="reviews-all-link" class="btn btn-call btn-sm" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">
+            Ver todas no Google Maps ↗
+          </a>
+        </div>
+
+        <div id="reviews-grid" class="reviews-grid reveal-on-scroll">
+          <article id="reviews-fallback-card" class="review-fallback-card">
+            <div class="review-fallback-head">
+              <span class="review-stars" aria-label="Nota 4,5 de 5 estrelas">★★★★☆</span>
+              <span class="review-fallback-score">4,5 / 5,0 • 48 avaliações no Google</span>
+            </div>
+            <h3>Avaliações Reais no Google Maps</h3>
+            <p>Confira comentários verificados de clientes sobre Insulfilm, Multimídia, Acessórios e Mecânica na THOCA (Rua Brigadeiro Galvão, 397 — Barra Funda, SP) diretamente no Google.</p>
+            <div class="review-fallback-actions">
+              <a class="btn btn-wa btn-sm" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">
+                Ler e Avaliar no Google Maps ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="reviews-attribution">Dados e avaliações via Google Maps</p>
+      </div>
+    </section>
+
     <section id="localizacao">
       <div class="container">
         <div class="section-head reveal-on-scroll">
@@ -601,6 +643,7 @@
           <div class="info-box">
             <div>
               <h3>Horário de Funcionamento</h3>
+              <span class="status-pill is-open" id="location-status-pill" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="location-status-text">Seg–Sex 08:00–18:00 • Sáb 08:00–14:00</span></span>
               <p><strong>Segunda a Sexta:</strong> 08:00 às 18:00 (recepção antecipada a partir das 07:00)</p>
               <p><strong>Sábado:</strong> 08:00 às 14:00 (ordem de chegada e encaixes)</p>
               <p><strong>Domingo:</strong> Fechado</p>
@@ -616,6 +659,52 @@
             <a class="btn btn-wa btn-sm" href="https://wa.me/5511963799060?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20THOCA%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" data-track="whatsapp">
               Iniciar Conversa no WhatsApp
             </a>
+          </div>
+        </div>
+
+        <div class="map-showcase-shell reveal-on-scroll">
+          <div class="map-showcase-bar">
+            <div class="map-mode-tabs" role="tablist" aria-label="Visualização da localização THOCA">
+              <button type="button" class="map-tab is-active" data-map-view="map" role="tab" aria-selected="true">Mapa Dark Metallic</button>
+              <button type="button" class="map-tab" data-map-view="streetview" role="tab" aria-selected="false">Street View da Fachada</button>
+            </div>
+            <span class="map-showcase-label">Mapa Dark Metallic &amp; Street View da Fachada</span>
+            <a id="map-directions-link" class="btn btn-call btn-sm" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Abrir Rota ↗</a>
+          </div>
+
+          <div class="map-showcase-grid">
+            <div class="map-panel is-mobile-active" data-panel="map">
+              <div class="map-stage">
+                <div id="thoca-map-canvas" class="gmp-canvas" hidden></div>
+                <div id="thoca-map-fallback" class="gmp-fallback gmp-map-fallback">
+                  <div class="gmp-map-grid-bg" aria-hidden="true"></div>
+                  <div class="gmp-map-card">
+                    <span class="gmp-pin-badge" aria-hidden="true">THOCA</span>
+                    <h3>Rua Brigadeiro Galvão, 397</h3>
+                    <p>Barra Funda, São Paulo - SP • CEP 01151-000</p>
+                    <p class="gmp-access-note">Acesso rápido pela Av. Pacaembu e Marginal Tietê</p>
+                    <a class="btn btn-wa btn-sm" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a>
+                    <span id="gmp-activate-hint" class="gmp-activate-hint">Visualização interativa via Google Maps Platform</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-panel" data-panel="streetview">
+              <div class="map-stage">
+                <div id="thoca-streetview-canvas" class="gmp-canvas" hidden></div>
+                <div id="thoca-streetview-fallback" class="gmp-fallback gmp-sv-fallback">
+                  <img src="img/fachada-thoca.jpg" alt="Fachada da THOCA Centro Automotivo na Rua Brigadeiro Galvão, 397" width="750" height="1000" loading="eager" decoding="async">
+                  <div class="gmp-sv-overlay">
+                    <div class="gmp-sv-caption">
+                      <strong>Fachada THOCA • Rua Brigadeiro Galvão, 397</strong>
+                      <span>Barra Funda, São Paulo - SP</span>
+                    </div>
+                    <a class="btn btn-call btn-sm" href="https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Ver no Maps ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -680,6 +769,8 @@
   </div>
 
   <script src="js/hero-particles.js?v=6" defer></script>
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/main.js?v=7" defer></script>
+  <script src="js/maps-config.js?v=7" defer></script>
+  <script src="js/google-maps-integration.js?v=7" defer></script>
 </body>
 </html>

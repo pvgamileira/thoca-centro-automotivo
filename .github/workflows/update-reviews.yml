@@ -35,7 +35,7 @@ jobs:
               headers={
                   "Content-Type": "application/json",
                   "X-Goog-Api-Key": api_key,
-                  "X-Goog-FieldMask": "places.rating,places.userRatingCount,places.googleMapsUri"
+                  "X-Goog-FieldMask": "places.id,places.rating,places.userRatingCount,places.googleMapsUri"
               },
               method="POST",
           )
@@ -48,14 +48,24 @@ jobs:
               raise SystemExit(0)
 
           place = places[0]
+          place_id = (place.get("id") or "").strip()
           rating = round(float(place.get("rating", 4.5)), 1)
           count = int(place.get("userRatingCount", 48))
           maps_url = place.get("googleMapsUri") or "https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo"
+
+          existing_place_id = ""
+          if os.path.exists("data/reviews.json"):
+              try:
+                  with open("data/reviews.json", "r", encoding="utf-8") as ef:
+                      existing_place_id = str(json.load(ef).get("placeId") or "").strip()
+              except Exception:
+                  existing_place_id = ""
 
           data = {
               "rating": rating,
               "reviewCount": count,
               "mapsUrl": maps_url,
+              "placeId": place_id or existing_place_id,
               "updatedAt": datetime.date.today().isoformat(),
           }
           with open("data/reviews.json", "w", encoding="utf-8") as f:

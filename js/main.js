@@ -68,8 +68,13 @@
     const hero = document.querySelector(".hero");
     if (hero) hero.classList.add(mode.heroClass);
 
-    const badge = document.getElementById("hero-badge");
-    if (badge) badge.textContent = mode.badge;
+    const badgeText = document.getElementById("hero-badge-text");
+    if (badgeText) {
+      badgeText.textContent = mode.badge;
+    } else {
+      const badge = document.getElementById("hero-badge");
+      if (badge && badge.children.length === 0) badge.textContent = mode.badge;
+    }
 
     const heroTitle = document.getElementById("hero-title");
     if (heroTitle) {
@@ -603,6 +608,10 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           const el = entry.target;
+          if (el.id === "google-rating-num" && window.__thocaGmpLiveApplied) {
+            statObs.unobserve(el);
+            return;
+          }
           const target = parseFloat(el.getAttribute("data-count-to") || "0");
           const dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
           const pre = el.getAttribute("data-prefix") || "";
@@ -611,6 +620,7 @@
           const dur = 640;
 
           function anim(now) {
+            if (el.id === "google-rating-num" && window.__thocaGmpLiveApplied) return;
             const t = Math.min(1, (now - start) / dur);
             const val = target * (1 - Math.pow(1 - t, 3));
             el.textContent = pre + val.toFixed(dec) + suf;
@@ -662,11 +672,13 @@
   }
 
   function initGoogleReviewsSync() {
+    if (window.__thocaGmpLiveApplied) return;
     fetch("data/reviews.json", { cache: "no-cache" })
       .then(function (res) {
         return res.ok ? res.json() : null;
       })
       .then(function (data) {
+        if (window.__thocaGmpLiveApplied) return;
         if (!data || typeof data.rating !== "number" || typeof data.reviewCount !== "number") return;
         const ratingPt = data.rating.toFixed(1).replace(".", ",");
         const ratingEn = data.rating.toFixed(1);

@@ -373,6 +373,60 @@ img {
   opacity: 0.85;
 }
 
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 30px;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(18, 20, 24, 0.88);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  max-width: 100%;
+}
+
+.status-pill.is-open {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+}
+
+.status-pill.is-closed {
+  border-color: rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.11);
+  color: #fde68a;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #22c55e;
+}
+
+.status-pill.is-open .status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+.status-pill.is-closed .status-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
 .k-stat-link {
   cursor: pointer;
   transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
@@ -1458,6 +1512,399 @@ section {
   font-size: 0.93rem;
 }
 
+#location-status-pill {
+  margin: 0.45rem 0 0.65rem;
+}
+
+/* Google Reviews Showcase */
+.reviews-section {
+  background: linear-gradient(180deg, rgba(14, 16, 20, 0.92) 0%, var(--bg) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.reviews-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.2rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.reviews-summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reviews-score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+}
+
+.reviews-count-text {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.review-fallback-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-fallback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.review-fallback-score {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.review-fallback-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.12rem;
+}
+
+.review-fallback-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  max-width: 70ch;
+}
+
+.review-fallback-actions {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.review-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.review-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.review-avatar-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.review-author-link {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.93rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-author-link:hover {
+  color: #fdba74;
+  text-decoration: underline;
+}
+
+.review-stars {
+  color: #f97316;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.review-time {
+  color: var(--subtle);
+  font-size: 0.8rem;
+}
+
+.review-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.reviews-attribution {
+  margin: 1rem 0 0;
+  color: var(--subtle);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* Interactive Dark Metallic Map + Street View */
+.map-showcase-shell {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.map-showcase-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.map-showcase-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.map-mode-tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.map-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.map-tab.is-active {
+  background: var(--accent-gradient);
+  border-color: rgba(249, 115, 22, 0.75);
+  color: #ffffff;
+}
+
+.map-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.map-panel {
+  background: var(--bg-elevated);
+  min-width: 0;
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  min-height: 360px;
+  overflow: hidden;
+  background: #090b0f;
+}
+
+.gmp-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.gmp-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gmp-map-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 50% 42%, rgba(234, 88, 12, 0.16) 0%, rgba(14, 16, 20, 0.96) 60%, #08090b 100%);
+}
+
+.gmp-map-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.gmp-map-card {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 20, 24, 0.92);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+.gmp-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.gmp-map-card h3 {
+  margin: 0.15rem 0 0;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.gmp-map-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.gmp-access-note {
+  color: var(--subtle) !important;
+  font-size: 0.8rem !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.gmp-activate-hint {
+  margin-top: 0.2rem;
+  color: var(--subtle);
+  font-size: 0.75rem;
+}
+
+.gmp-sv-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gmp-sv-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.1rem 1.15rem;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0) 0%, rgba(8, 9, 11, 0.86) 45%, rgba(8, 9, 11, 0.96) 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.gmp-sv-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.gmp-sv-caption strong {
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.gmp-sv-caption span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 /* FAQ */
 .faq-list {
   display: grid;
@@ -1642,6 +2089,31 @@ footer a {
   }
 }
 
+@media (max-width: 959px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .map-showcase-label {
+    display: none;
+  }
+  .map-mode-tabs {
+    display: flex;
+  }
+  .map-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-panel {
+    display: none;
+  }
+  .map-panel.is-mobile-active {
+    display: block;
+  }
+  .map-stage {
+    height: 300px;
+    min-height: 300px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     padding: 1.85rem 0 2.2rem;
@@ -1686,6 +2158,37 @@ footer a {
   select,
   textarea {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .reviews-summary-bar {
+    padding: 0.95rem 1rem;
+  }
+  .reviews-summary-bar .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .map-showcase-bar {
+    padding: 0.8rem 0.9rem;
+  }
+  .map-mode-tabs {
+    width: 100%;
+  }
+  .map-tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  #map-directions-link {
+    width: 100%;
+    justify-content: center;
+  }
+  .status-pill {
+    font-size: 0.74rem;
+    padding: 0.3rem 0.68rem;
   }
 }
 
