@@ -1,0 +1,86 @@
+name: Update Google Reviews
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Toda segunda-feira às 06:00 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Google Maps rating via Places API
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, datetime
+
+          api_key = os.environ.get("GOOGLE_PLACES_API_KEY", "").strip()
+          if not api_key:
+              print("GOOGLE_PLACES_API_KEY secret not set; skipping automatic sync.")
+              raise SystemExit(0)
+
+          req = urllib.request.Request(
+              "https://places.googleapis.com/v1/places:searchText",
+              data=json.dumps({
+                  "textQuery": "Thoca Rua Brigadeiro Galvão 397 Barra Funda São Paulo"
+              }).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Goog-Api-Key": api_key,
+                  "X-Goog-FieldMask": "places.rating,places.userRatingCount,places.googleMapsUri"
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              payload = json.loads(resp.read().decode("utf-8"))
+
+          places = payload.get("places") or []
+          if not places:
+              print("No place returned by Google Places API.")
+              raise SystemExit(0)
+
+          place = places[0]
+          rating = round(float(place.get("rating", 4.5)), 1)
+          count = int(place.get("userRatingCount", 48))
+          maps_url = place.get("googleMapsUri") or "https://www.google.com/maps/search/?api=1&query=Thoca+Servi%C3%A7os+Automotivos+Rua+Brigadeiro+Galv%C3%A3o+397+Barra+Funda+S%C3%A3o+Paulo"
+
+          data = {
+              "rating": rating,
+              "reviewCount": count,
+              "mapsUrl": maps_url,
+              "updatedAt": datetime.date.today().isoformat(),
+          }
+          with open("data/reviews.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          # Also keep JSON-LD in index.html in sync
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+          html = re.sub(r'"ratingValue":\s*"[0-9.]+"', f'"ratingValue": "{rating:.1f}"', html)
+          html = re.sub(r'"reviewCount":\s*"[0-9]+"', f'"reviewCount": "{count}"', html)
+          with open("index.html", "w", encoding="utf-8") as f:
+              f.write(html)
+
+          print("Updated reviews:", data)
+          PY
+
+      - name: Commit updated reviews if changed
+        run: |
+          if [ -n "$(git status --porcelain data/reviews.json index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/reviews.json index.html
+            git commit -m "chore: sync Google Maps reviews automatically"
+            git push
+          else
+            echo "No review changes detected."
+          fi
